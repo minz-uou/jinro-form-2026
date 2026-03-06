@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 진로체험 참여 신청</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Helvetica Neue', sans-serif;
+            background-color: #f5f5f7;
+            min-height: 100vh;
+            padding: 48px 20px 72px;
+            color: #1d1d1f;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .form-container {
+            max-width: 640px;
+            margin: 0 auto;
+        }
+
+        /* 헤더 */
+        .form-header {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+        .form-header .tag {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #34c759;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        .form-header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1d1d1f;
+            line-height: 1.3;
+            margin-bottom: 8px;
+            letter-spacing: -0.02em;
+        }
+        .form-header p {
+            font-size: 14px;
+            color: #86868b;
+            line-height: 1.6;
+        }
+
+        /* 섹션 카드 */
+        .section-card {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 28px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        .section-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #86868b;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        /* 필드 */
+        .field-group { margin-bottom: 16px; }
+        .field-group:last-child { margin-bottom: 0; }
+
+        .field-label {
+            font-size: 13px;
+            font-weight: 500;
+            color: #3a3a3c;
+            margin-bottom: 7px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .field-label .req { color: #ff3b30; font-size: 12px; }
+
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid #e5e5ea;
+            border-radius: 10px;
+            font-size: 15px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+            color: #1d1d1f;
+            background: #ffffff;
+            transition: border-color 0.18s ease, box-shadow 0.18s ease;
+            -webkit-appearance: none;
+        }
+        input[type="text"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #34c759;
+            box-shadow: 0 0 0 3px rgba(52, 199, 89, 0.15);
+        }
+        input::placeholder, textarea::placeholder { color: #c7c7cc; font-size: 14px; }
+
+        textarea {
+            resize: vertical;
+            min-height: 90px;
+            line-height: 1.6;
+        }
+
+        .field-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        /* ── 날짜 선택 ── */
+        .month-group { margin-bottom: 20px; }
+        .month-group:last-child { margin-bottom: 0; }
+
+        .month-header {
+            font-size: 13px;
+            font-weight: 700;
+            color: #1d1d1f;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .month-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .dot-may  { background: #ff9f0a; }
+        .dot-jun  { background: #ff375f; }
+        .dot-jul  { background: #5e5ce6; }
+        .dot-aug  { background: #34c759; }
+
+        .date-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        /* 커스텀 체크박스 */
+        .date-item {
+            position: relative;
+        }
+        .date-item input[type="checkbox"] {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .date-chip {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 6px;
+            border: 1.5px solid #e5e5ea;
+            border-radius: 10px;
+            cursor: pointer;
+            background: #fafafa;
+            transition: all 0.15s ease;
+            user-select: none;
+        }
+        .date-chip:hover {
+            border-color: #34c759;
+            background: rgba(52, 199, 89, 0.04);
+        }
+        .date-item input:checked + .date-chip {
+            border-color: #34c759;
+            background: rgba(52, 199, 89, 0.1);
+        }
+        .date-chip .d-day {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1d1d1f;
+            line-height: 1.2;
+        }
+        .date-chip .d-dow {
+            font-size: 11px;
+            color: #86868b;
+            margin-top: 2px;
+        }
+        .date-item input:checked + .date-chip .d-day { color: #1d8837; }
+        .date-item input:checked + .date-chip .d-dow { color: #34c759; }
+
+        /* 선택 카운트 뱃지 */
+        .date-count-badge {
+            display: inline-block;
+            background: #34c759;
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 9px;
+            border-radius: 20px;
+            margin-left: 8px;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: opacity 0.2s, transform 0.2s;
+        }
+        .date-count-badge.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* ── 캠퍼스 이동 토글 ── */
+        .campus-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 4px;
+        }
+        .campus-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .campus-option {
+            position: relative;
+        }
+        .campus-chip {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px;
+            border: 1.5px solid #e5e5ea;
+            border-radius: 12px;
+            cursor: pointer;
+            background: #fafafa;
+            transition: all 0.15s ease;
+            user-select: none;
+        }
+        .campus-chip:hover {
+            border-color: #0071e3;
+            background: rgba(0, 113, 227, 0.04);
+        }
+        .campus-option input:checked + .campus-chip {
+            border-color: #0071e3;
+            background: rgba(0, 113, 227, 0.08);
+        }
+        .campus-chip .chip-icon { font-size: 18px; }
+        .campus-chip .chip-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: #3a3a3c;
+        }
+        .campus-option input:checked + .campus-chip .chip-text { color: #0071e3; }
+
+        /* 제출 버튼 */
+        .submit-area { margin-top: 8px; text-align: center; }
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: #1d1d1f;
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 16px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            letter-spacing: -0.01em;
+            transition: background 0.2s, transform 0.1s;
+        }
+        .submit-btn:hover { background: #3a3a3c; }
+        .submit-btn:active { transform: scale(0.99); }
+
+        .form-note {
+            margin-top: 12px;
+            font-size: 12px;
+            color: #aeaeb2;
+            text-align: center;
+        }
+
+        /* 완료 화면 */
+        .success-screen {
+            display: none;
+            text-align: center;
+            padding: 64px 20px;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+        .success-icon {
+            width: 64px;
+            height: 64px;
+            background: #34c759;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: white;
+        }
+        .success-screen h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1d1d1f;
+            margin-bottom: 8px;
+            letter-spacing: -0.02em;
+        }
+        .success-screen p {
+            font-size: 14px;
+            color: #86868b;
+            line-height: 1.6;
+        }
+
+        /* 월 구분선 */
+        .month-divider {
+            height: 1px;
+            background: #f0f0f2;
+            margin: 20px 0;
+        }
+
+        @media (max-width: 480px) {
+            .field-row { grid-template-columns: 1fr; }
+            .date-grid { grid-template-columns: repeat(2, 1fr); }
+            .form-header h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+<div class="form-container">
+
+    <!-- 헤더 -->
+    <div class="form-header">
+        <div class="tag">Form B · 참여 신청</div>
+        <h1>2026 진로체험 프로그램<br>참여 신청</h1>
+        <p>참여 가능한 날짜를 모두 선택하고 제출해 주세요.<br>고교 신청 가능 요일은 화 · 수 · 목이며, 주당 최대 2개 고교 진행 예정입니다.</p>
+    </div>
+
+    <form id="mainForm" onsubmit="handleSubmit(event)">
+
+        <!-- 섹션 1: 기본 정보 -->
+        <div class="section-card">
+            <div class="section-label">기본 정보</div>
+
+            <div class="field-group">
+                <div class="field-label">단과대학 <span class="req">*</span></div>
+                <input type="text" name="college" placeholder="예) 미래엔지니어링단과대학" required>
+            </div>
+            <div class="field-row">
+                <div class="field-group">
+                    <div class="field-label">학부 / 학과 <span class="req">*</span></div>
+                    <input type="text" name="department" placeholder="예) 기계자동차공학부" required>
+                </div>
+                <div class="field-group">
+                    <div class="field-label">성명 <span class="req">*</span></div>
+                    <input type="text" name="name" placeholder="제출자 성명" required>
+                </div>
+            </div>
+        </div>
+
+        <!-- 섹션 2: 날짜 선택 -->
+        <div class="section-card">
+            <div class="section-label" style="display:flex;align-items:center;">
+                참여 가능 날짜
+                <span class="date-count-badge" id="countBadge">0개 선택</span>
+            </div>
+
+            <!-- 5월 -->
+            <div class="month-group">
+                <div class="month-header">
+                    <span class="month-dot dot-may"></span> 5월
+                </div>
+                <div class="date-grid">
+                    <label class="date-item"><input type="checkbox" name="dates[]" value="2026.5.5.(화)"><span class="date-chip"><span class="d-day">5.5</span><span class="d-dow">화</span></span></label>
+                    <label class="date-item"><input type="checkbox" name="dates[]" value="2026.5.6.(수)"><span class="date-chip"><span class="d-day">5.6</span><span class="d-dow">수</span></span></label>
+                    <label class="date-item"><input type="checkbox" name="dates[]" value="2026.5.7.(목)"><span class="date-chip"><span class="d-day">5.7</span><span class="d-dow">목</span></span></label>
+                    <label class="date-item"><input type="checkbox" name="dates[]" value="2026.5.12.(화)"><span class="date-chip"><span class="d-day">5.12</span><span class="d-dow">화</span></span></label>
+                    <label class="date-item"><input type="checkbox" name="dates[]" value="2026.5.13.(수)"><span class="date-chip"><span class="d-day">5.13</span><span class="d-dow">수</span></span></label>
+                    <label class="date-item"><input type="checkbox" name="dates[]" value="2026.5.14.(목)"><span class="date-chip"><span class="d-day">5.14</span><span class="d-dow">목</span></span></label>
+                    <label class="date-item"><input type="checkbox" name="dates[]" value="2026.5.19.(화)"><span class="date-chip"><span class="d-day">5.19</span><span class="d-dow">화</span></span></label>
+                    <label class="date-item"><input type="checkbox" name="dates[]" value="2026.5.20.(수)"><span class="date-chip"><span class="d-day">5.20</span><span class="d-dow">수</span></span></label>
+                    <label class="date-item"><input type="checkbox" name="dates[]" value="2026.5.21.(목)"><span class="date-chip"><span class="d-day">5.21</span><span class="d-dow">목</span></span></label>
+                    <label class="date-item"><input type="checkbox" name="dates[]" value="2026.5.26.(화)"><span class="date-chip"><span class="d-day">5.26</span><span class="d-dow">화</span></span></label>
+                    <label class="date-item"><input type="checkbox" name="dates[]" value="2026.5.27.(수)"><span class="date-chip"><span class="d-day">5.27</span><span class="d-dow">수</span></span></label>
+                    <label class="date-item"><input type="checkbox" name="dates[]" value="2026.5.28.(목)"><span class="date-chip"><span class="d-day">5.28</span><span class="d-dow">목</span></span></label>
+                </div>
+            </div>
+
+            <div class="month-divider"></div>
+
+            <!-- 6월 -->
+            <div class="month-group">
+                <div class="month-header">
+                    <span class="month-dot dot-jun"></span> 6월
+                </div>
+                <div class="date-grid">
+                    <label class="date-item"><input type="checkbox" name="dates[]" value="2026.6.16.(화)"><span class="date-chip"><span class="d-day">6.16</span><span class="d-dow">화</span></span></label>
+                    <label class="date-item"><input type="checkbox" name="dates[]" value="2026.6.17.(수)"><span class="date-chip"><span class="d-day">6.17</span><span class="d-dow">수</span></span></label>
+                    <label class="date-item"><input type="checkbox" name="dates[]" value="2026.6.18.(목)"><span class="date-chip"><span class="d-day">6.18</span><span class="d-dow">목</span></span></label>
+                    <label class="date-item"><input type="checkbox" name="dates[]" value="2026.6.23.(화)"><span class="date-chip"><span class="d-day">6.23</span><span class="d-dow">화</span></span></label>
+                    <label class="date-item"><input type="checkbox" name="dates[]" value="2026.6.24.(수)"><span class="date-chip"><span class="d-day">6.24</span><span class="d-dow">수</span></span></label>
+                    <label class="date-item"><input type="checkbox" name="dates[]" value="2026.6.25.(목)"><span class="date-chip"><span class="d-day">6.25</span><span class="d-dow">목</span></span></label>
+                    <label class="date-item"><input type="checkbox" name="dates[]" value="2026.6.30.(화)"><span class="date-chip"><span class="d-day">6.30</span><span class="d-dow">화</span></span></label>
+                </div>
+            </div>
+
+            <div class="month-divider"></div>
+
+            <!-- 7월 -->
+            <div class="month-group">
+                <div class="month-header">
+                    <span class="month-dot dot-jul"></span> 7월
+                </div>
+                <div class="date-grid">
+                    <label class="date-item"><input type="checkbox" name="dates[]" value="2026.7.7.(화)"><span class="date-chip"><span class="d-day">7.7</span><span class="d-dow">화</span></span></label>
+                    <label class="date-item"><input type="checkbox" name="dates[]" value="2026.7.8.(수)"><span class="date-chip"><span class="d-day">7.8</span><span class="d-dow">수</span></span></label>
+                    <label class="date-item"><input type="checkbox" name="dates[]" value="2026.7.9.(목)"><span class="date-chip"><span class="d-day">7.9</span><span class="d-dow">목</span></span></label>
+                    <label class="date-item"><input type="checkbox" name="dates[]" value="2026.7.14.(화)"><span class="date-chip"><span class="d-day">7.14</span><span class="d-dow">화</span></span></label>
+                    <label class="date-item"><input type="checkbox" name="dates[]" value="2026.7.15.(수)"><span class="date-chip"><span class="d-day">7.15</span><span class="d-dow">수</span></span></label>
+                    <label class="date-item"><input type="checkbox" name="dates[]" value="2026.7.16.(목)"><span class="date-chip"><span class="d-day">7.16</span><span class="d-dow">목</span></span></label>
+                    <label class="date-item"><input type="checkbox" name="dates[]" value="2026.7.21.(화)"><span class="date-chip"><span class="d-day">7.21</span><span class="d-dow">화</span></span></label>
+                    <label class="date-item"><input type="checkbox" name="dates[]" value="2026.7.22.(수)"><span class="date-chip"><span class="d-day">7.22</span><span class="d-dow">수</span></span></label>
+                    <label class="date-item"><input type="checkbox" name="dates[]" value="2026.7.23.(목)"><span class="date-chip"><span class="d-day">7.23</span><span class="d-dow">목</span></span></label>
+                    <label class="date-item"><input type="checkbox" name="dates[]" value="2026.7.28.(화)"><span class="date-chip"><span class="d-day">7.28</span><span class="d-dow">화</span></span></label>
+                    <label class="date-item"><input type="checkbox" name="dates[]" value="2026.7.29.(수)"><span class="date-chip"><span class="d-day">7.29</span><span class="d-dow">수</span></span></label>
+                    <label class="date-item"><input type="checkbox" name="dates[]" value="2026.7.30.(목)"><span class="date-chip"><span class="d-day">7.30</span><span class="d-dow">목</span></span></label>
+                </div>
+            </div>
+
+            <div class="month-divider"></div>
+
+            <!-- 8월 -->
+            <div class="month-group">
+                <div class="month-header">
+                    <span class="month-dot dot-aug"></span> 8월
+                </div>
+                <div class="date-grid">
+                    <label class="date-item"><input type="checkbox" name="dates[]" value="2026.8.4.(화)"><span class="date-chip"><span class="d-day">8.4</span><span class="d-dow">화</span></span></label>
+                    <label class="date-item"><input type="checkbox" name="dates[]" value="2026.8.5.(수)"><span class="date-chip"><span class="d-day">8.5</span><span class="d-dow">수</span></span></label>
+                    <label class="date-item"><input type="checkbox" name="dates[]" value="2026.8.6.(목)"><span class="date-chip"><span class="d-day">8.6</span><span class="d-dow">목</span></span></label>
+                    <label class="date-item"><input type="checkbox" name="dates[]" value="2026.8.11.(화)"><span class="date-chip"><span class="d-day">8.11</span><span class="d-dow">화</span></span></label>
+                    <label class="date-item"><input type="checkbox" name="dates[]" value="2026.8.12.(수)"><span class="date-chip"><span class="d-day">8.12</span><span class="d-dow">수</span></span></label>
+                    <label class="date-item"><input type="checkbox" name="dates[]" value="2026.8.13.(목)"><span class="date-chip"><span class="d-day">8.13</span><span class="d-dow">목</span></span></label>
+                </div>
+            </div>
+        </div>
+
+        <!-- 섹션 3: 캠퍼스 이동 여부 -->
+        <div class="section-card">
+            <div class="section-label">타 캠퍼스 이동 여부 <span style="color:#ff3b30;font-size:11px;margin-left:2px;">*</span></div>
+            <div class="campus-options">
+                <label class="campus-option">
+                    <input type="radio" name="campus_move" value="O" required>
+                    <div class="campus-chip">
+                        <span class="chip-icon">🚌</span>
+                        <span class="chip-text">이동 있음 (O)</span>
+                    </div>
+                </label>
+                <label class="campus-option">
+                    <input type="radio" name="campus_move" value="X">
+                    <div class="campus-chip">
+                        <span class="chip-icon">🏫</span>
+                        <span class="chip-text">이동 없음 (X)</span>
+                    </div>
+                </label>
+            </div>
+        </div>
+
+        <!-- 섹션 4: 비고 -->
+        <div class="section-card">
+            <div class="section-label">비고</div>
+            <div class="field-group">
+                <div class="field-label">추가 전달 사항 <span style="color:#aeaeb2;font-weight:400;">(선택)</span></div>
+                <textarea name="note" placeholder="특이사항이 있으면 입력해 주세요."></textarea>
+            </div>
+        </div>
+
+        <!-- 제출 -->
+        <div class="submit-area">
+            <button type="submit" class="submit-btn">신청 제출하기</button>
+            <p class="form-note">* 표시 항목은 필수 입력 사항입니다.</p>
+        </div>
+    </form>
+
+    <!-- 완료 화면 -->
+    <div class="success-screen" id="successScreen">
+        <div class="success-icon">✓</div>
+        <h2>신청 완료</h2>
+        <p id="successDetail"></p>
+    </div>
+
+</div>
+
+<script>
+    // 날짜 선택 카운트 업데이트
+    const badge = document.getElementById('countBadge');
+    document.querySelectorAll('input[name="dates[]"]').forEach(cb => {
+        cb.addEventListener('change', updateCount);
+    });
+
+    function updateCount() {
+        const count = document.querySelectorAll('input[name="dates[]"]:checked').length;
+        if (count > 0) {
+            badge.textContent = count + '개 선택';
+            badge.classList.add('show');
+        } else {
+            badge.classList.remove('show');
+        }
+    }
+
+    // 제출 처리 (Formspree AJAX)
+    const FORMSPREE_ID = 'YOUR_FORM_ID'; // ← Formspree ID로 교체
+
+    async function handleSubmit(e) {
+        e.preventDefault();
+
+        const checked = document.querySelectorAll('input[name="dates[]"]:checked');
+        if (checked.length === 0) {
+            alert('참여 가능한 날짜를 1개 이상 선택해 주세요.');
+            return;
+        }
+
+        const submitBtn = document.querySelector('.submit-btn');
+        submitBtn.textContent = '제출 중...';
+        submitBtn.disabled = true;
+
+        const name   = document.querySelector('input[name="name"]').value;
+        const dept   = document.querySelector('input[name="department"]').value;
+        const dates  = Array.from(checked).map(c => c.value).join(', ');
+        const campus = document.querySelector('input[name="campus_move"]:checked').value;
+
+        try {
+            const formData = new FormData(document.getElementById('mainForm'));
+            const response = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+                method: 'POST',
+                body: formData,
+                headers: { 'Accept': 'application/json' }
+            });
+
+            if (response.ok) {
+                document.getElementById('successDetail').innerHTML =
+                    `<strong>${dept} · ${name}</strong>님의 신청이 접수되었습니다.<br><br>` +
+                    `선택 날짜 (${checked.length}개)<br>${dates}<br><br>` +
+                    `캠퍼스 이동: ${campus === 'O' ? '이동 있음' : '이동 없음'}`;
+                document.getElementById('mainForm').style.display = 'none';
+                document.getElementById('successScreen').style.display = 'block';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                const data = await response.json();
+                alert('제출에 실패했습니다. 잠시 후 다시 시도해 주세요.\n' + (data.error || ''));
+                submitBtn.textContent = '신청 제출하기';
+                submitBtn.disabled = false;
+            }
+        } catch {
+            alert('네트워크 오류가 발생했습니다. 인터넷 연결을 확인해 주세요.');
+            submitBtn.textContent = '신청 제출하기';
+            submitBtn.disabled = false;
+        }
+    }
+</script>
+</body>
+</html>

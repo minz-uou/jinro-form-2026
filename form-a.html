@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 진로체험 운영 계획서 입력</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Helvetica Neue', sans-serif;
+            background-color: #f5f5f7;
+            min-height: 100vh;
+            padding: 48px 20px 64px;
+            color: #1d1d1f;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .form-container {
+            max-width: 640px;
+            margin: 0 auto;
+        }
+
+        /* 헤더 */
+        .form-header {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+        .form-header .tag {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #0071e3;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        .form-header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1d1d1f;
+            line-height: 1.3;
+            margin-bottom: 8px;
+            letter-spacing: -0.02em;
+        }
+        .form-header p {
+            font-size: 14px;
+            color: #86868b;
+            line-height: 1.6;
+        }
+
+        /* 섹션 카드 */
+        .section-card {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 28px 28px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        .section-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #86868b;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        /* 필드 */
+        .field-group {
+            margin-bottom: 16px;
+        }
+        .field-group:last-child { margin-bottom: 0; }
+
+        .field-label {
+            font-size: 13px;
+            font-weight: 500;
+            color: #3a3a3c;
+            margin-bottom: 7px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .field-label .req { color: #ff3b30; font-size: 12px; }
+
+        input[type="text"],
+        input[type="tel"],
+        input[type="number"] {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid #e5e5ea;
+            border-radius: 10px;
+            font-size: 15px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+            color: #1d1d1f;
+            background: #ffffff;
+            transition: border-color 0.18s ease, box-shadow 0.18s ease;
+            -webkit-appearance: none;
+        }
+        input:focus {
+            outline: none;
+            border-color: #0071e3;
+            box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.12);
+        }
+        input::placeholder { color: #c7c7cc; font-size: 14px; }
+
+        .field-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .field-row-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+        }
+
+        /* 교원/조교 카드 */
+        .person-card {
+            background: #f9f9fb;
+            border: 1.5px solid #e5e5ea;
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 12px;
+            position: relative;
+            transition: border-color 0.2s;
+        }
+        .person-card:hover { border-color: #d1d1d6; }
+
+        .person-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .person-badge {
+            font-size: 12px;
+            font-weight: 600;
+            color: #0071e3;
+            background: rgba(0, 113, 227, 0.08);
+            padding: 3px 10px;
+            border-radius: 20px;
+        }
+        .remove-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #ff3b30;
+            font-size: 13px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+            font-weight: 500;
+            padding: 4px 10px;
+            border-radius: 8px;
+            transition: background 0.15s;
+        }
+        .remove-btn:hover { background: rgba(255, 59, 48, 0.08); }
+        .remove-btn:disabled { color: #c7c7cc; cursor: default; background: none; }
+
+        /* 추가 버튼 */
+        .add-btn {
+            width: 100%;
+            padding: 12px;
+            background: none;
+            border: 1.5px dashed #c7c7cc;
+            border-radius: 12px;
+            font-size: 14px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+            font-weight: 500;
+            color: #0071e3;
+            cursor: pointer;
+            transition: background 0.15s, border-color 0.15s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .add-btn:hover {
+            background: rgba(0, 113, 227, 0.05);
+            border-color: #0071e3;
+        }
+        .add-icon { font-size: 16px; font-weight: 300; }
+
+        /* 구분선 */
+        .divider {
+            height: 1px;
+            background: #f0f0f0;
+            margin: 20px 0;
+        }
+
+        /* 제출 버튼 */
+        .submit-area {
+            margin-top: 8px;
+            text-align: center;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: #0071e3;
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 16px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            letter-spacing: -0.01em;
+            transition: background 0.2s, transform 0.1s;
+        }
+        .submit-btn:hover { background: #005bbf; }
+        .submit-btn:active { transform: scale(0.99); }
+
+        .form-note {
+            margin-top: 12px;
+            font-size: 12px;
+            color: #aeaeb2;
+            text-align: center;
+        }
+
+        /* 완료 화면 */
+        .success-screen {
+            display: none;
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+        .success-icon {
+            width: 64px;
+            height: 64px;
+            background: #34c759;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+        .success-screen h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1d1d1f;
+            margin-bottom: 8px;
+            letter-spacing: -0.02em;
+        }
+        .success-screen p {
+            font-size: 14px;
+            color: #86868b;
+        }
+
+        @media (max-width: 480px) {
+            .field-row, .field-row-3 { grid-template-columns: 1fr; }
+            .form-header h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+<div class="form-container">
+
+    <!-- 헤더 -->
+    <div class="form-header">
+        <div class="tag">Form A · 운영 계획서</div>
+        <h1>2026 진로체험 프로그램<br>운영 계획서 정보 입력</h1>
+        <p>참여 교원별 1부씩 작성하여 제출해 주세요.</p>
+    </div>
+
+    <form id="mainForm" onsubmit="handleSubmit(event)">
+
+        <!-- 섹션 1: 기본 정보 -->
+        <div class="section-card">
+            <div class="section-label">기본 정보</div>
+
+            <div class="field-group">
+                <div class="field-label">단과대학 <span class="req">*</span></div>
+                <input type="text" name="college" placeholder="예) 미래엔지니어링단과대학" required>
+            </div>
+
+            <div class="field-row">
+                <div class="field-group">
+                    <div class="field-label">학부 / 학과 <span class="req">*</span></div>
+                    <input type="text" name="department" placeholder="예) 기계자동차공학부" required>
+                </div>
+                <div class="field-group">
+                    <div class="field-label">트랙명 <span class="req">*</span></div>
+                    <input type="text" name="track" placeholder="예) 기계자동차트랙" required>
+                </div>
+            </div>
+        </div>
+
+        <!-- 섹션 2: 교원 정보 -->
+        <div class="section-card">
+            <div class="section-label">교원 정보</div>
+
+            <div id="professor-list">
+                <!-- 기본 1명 -->
+                <div class="person-card" data-index="1">
+                    <div class="person-card-header">
+                        <span class="person-badge">교원 1</span>
+                        <button type="button" class="remove-btn" onclick="removePerson(this, 'professor')" disabled>삭제</button>
+                    </div>
+                    <div class="field-row-3">
+                        <div class="field-group">
+                            <div class="field-label">교원명 <span class="req">*</span></div>
+                            <input type="text" name="professor_name[]" placeholder="성명" required>
+                        </div>
+                        <div class="field-group">
+                            <div class="field-label">사번 <span class="req">*</span></div>
+                            <input type="text" name="professor_id[]" placeholder="예) 123456" required>
+                        </div>
+                        <div class="field-group">
+                            <div class="field-label">연락처 <span class="req">*</span></div>
+                            <input type="tel" name="professor_tel[]" placeholder="010-0000-0000" required>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" class="add-btn" onclick="addPerson('professor')">
+                <span class="add-icon">+</span> 교원 추가
+            </button>
+        </div>
+
+        <!-- 섹션 3: 조교 정보 -->
+        <div class="section-card">
+            <div class="section-label">조교 정보</div>
+
+            <div id="ta-list">
+                <!-- 기본 1명 -->
+                <div class="person-card" data-index="1">
+                    <div class="person-card-header">
+                        <span class="person-badge">조교 1</span>
+                        <button type="button" class="remove-btn" onclick="removePerson(this, 'ta')" disabled>삭제</button>
+                    </div>
+                    <div class="field-row-3">
+                        <div class="field-group">
+                            <div class="field-label">조교명 <span class="req">*</span></div>
+                            <input type="text" name="ta_name[]" placeholder="성명" required>
+                        </div>
+                        <div class="field-group">
+                            <div class="field-label">사번 <span class="req">*</span></div>
+                            <input type="text" name="ta_id[]" placeholder="예) 123456" required>
+                        </div>
+                        <div class="field-group">
+                            <div class="field-label">연락처 <span class="req">*</span></div>
+                            <input type="tel" name="ta_tel[]" placeholder="010-0000-0000" required>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" class="add-btn" onclick="addPerson('ta')">
+                <span class="add-icon">+</span> 조교 추가
+            </button>
+        </div>
+
+        <!-- 제출 -->
+        <div class="submit-area">
+            <button type="submit" class="submit-btn">제출하기</button>
+            <p class="form-note">* 표시 항목은 필수 입력 사항입니다.</p>
+        </div>
+    </form>
+
+    <!-- 완료 화면 -->
+    <div class="success-screen" id="successScreen">
+        <div class="success-icon">✓</div>
+        <h2>제출 완료</h2>
+        <p>운영 계획서 정보가 성공적으로 제출되었습니다.<br>감사합니다.</p>
+    </div>
+
+</div>
+
+<script>
+    const counters = { professor: 1, ta: 1 };
+    const labels  = { professor: '교원', ta: '조교' };
+    const names   = {
+        professor: { name: 'professor_name[]', id: 'professor_id[]', tel: 'professor_tel[]' },
+        ta:        { name: 'ta_name[]',        id: 'ta_id[]',        tel: 'ta_tel[]' }
+    };
+
+    function addPerson(type) {
+        counters[type]++;
+        const idx   = counters[type];
+        const label = labels[type];
+        const n     = names[type];
+        const list  = document.getElementById(type === 'professor' ? 'professor-list' : 'ta-list');
+
+        const card = document.createElement('div');
+        card.className = 'person-card';
+        card.dataset.index = idx;
+        card.innerHTML = `
+            <div class="person-card-header">
+                <span class="person-badge">${label} ${idx}</span>
+                <button type="button" class="remove-btn" onclick="removePerson(this, '${type}')">삭제</button>
+            </div>
+            <div class="field-row-3">
+                <div class="field-group">
+                    <div class="field-label">${label}명 <span class="req">*</span></div>
+                    <input type="text" name="${n.name}" placeholder="성명" required>
+                </div>
+                <div class="field-group">
+                    <div class="field-label">사번 <span class="req">*</span></div>
+                    <input type="text" name="${n.id}" placeholder="예) 123456" required>
+                </div>
+                <div class="field-group">
+                    <div class="field-label">연락처 <span class="req">*</span></div>
+                    <input type="tel" name="${n.tel}" placeholder="010-0000-0000" required>
+                </div>
+            </div>`;
+
+        list.appendChild(card);
+        updateRemoveButtons(type);
+        card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function removePerson(btn, type) {
+        const card = btn.closest('.person-card');
+        const list = card.parentElement;
+        if (list.children.length <= 1) return;
+        card.remove();
+        reindexCards(type);
+        updateRemoveButtons(type);
+    }
+
+    function reindexCards(type) {
+        const label = labels[type];
+        const list  = document.getElementById(type === 'professor' ? 'professor-list' : 'ta-list');
+        Array.from(list.children).forEach((card, i) => {
+            card.dataset.index = i + 1;
+            card.querySelector('.person-badge').textContent = `${label} ${i + 1}`;
+        });
+        counters[type] = list.children.length;
+    }
+
+    function updateRemoveButtons(type) {
+        const list = document.getElementById(type === 'professor' ? 'professor-list' : 'ta-list');
+        const btns = list.querySelectorAll('.remove-btn');
+        btns.forEach(btn => { btn.disabled = list.children.length <= 1; });
+    }
+
+    function handleSubmit(e) {
+        e.preventDefault();
+        document.getElementById('mainForm').style.display = 'none';
+        document.getElementById('successScreen').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+</body>
+</html>
